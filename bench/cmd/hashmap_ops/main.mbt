@@ -8,7 +8,7 @@ fn main {
   let iters = 50
   let mut sum = 0
   for _ in 0..<iters {
-    let m : @hashmap.HashMap[Int, Int] = @hashmap.new()
+    let m : @hashmap.HashMap[Int32, Int32] = @hashmap.new()
     for i in 0..<n {
       m[i * 1664525 + 1013904223] = i
     }

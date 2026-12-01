@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/x/encoding" @encoding,
+  "moonbitlang/x/encoding",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

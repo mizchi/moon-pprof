@@ -1,0 +1,61 @@
+name: MoonBit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  workloads:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - module: bench
+            targets: wasm wasm-gc native js
+            smoke: cmd/json_numbers
+            expected: ok=30
+          - module: bench-async
+            targets: wasm wasm-gc native js
+            smoke: cmd/gzip_roundtrip
+            expected: bytes=3072000 iters=3
+          - module: bench-x
+            targets: wasm wasm-gc native js
+            smoke: cmd/base64_decode
+            expected: acc=32768000 iters=500
+          - module: notes/linux-memprofile/workload
+            targets: wasm native
+            smoke: src/main
+            expected: arrays_len=2000
+          - module: notes/linux-memprofile/workload-loop
+            targets: wasm native
+            smoke: ""
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit CLI
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon update
+      - name: Build and test on each target
+        env:
+          TARGETS: ${{ matrix.targets }}
+        run: |
+          for target in $TARGETS; do
+            moon build --target "$target" --release
+            moon test --target "$target"
+          done
+      - name: Verify native workload output
+        if: matrix.smoke != ''
+        env:
+          SMOKE_PACKAGE: ${{ matrix.smoke }}
+          EXPECTED: ${{ matrix.expected }}
+        run: moon run "$SMOKE_PACKAGE" --target native --release | grep -F "$EXPECTED"

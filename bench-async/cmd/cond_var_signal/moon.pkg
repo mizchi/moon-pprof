@@ -1,8 +1,6 @@
 import {
-  "moonbitlang/async" @async,
-  "moonbitlang/async/cond_var" @cond_var,
+  "moonbitlang/async",
+  "moonbitlang/async/cond_var",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

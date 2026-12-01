@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/x/uuid" @uuid,
+  "moonbitlang/x/uuid",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

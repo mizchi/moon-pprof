@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/async" @async,
+  "moonbitlang/async",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

@@ -1,10 +1,10 @@
 import {
-  "moonbitlang/async" @async,
-  "moonbitlang/async/gzip" @gzip,
-  "moonbitlang/async/io" @io,
-  "moonbitlang/async/pipe" @pipe,
+  "moonbitlang/async",
+  "moonbitlang/async/gzip",
+  "moonbitlang/async/io",
+  "moonbitlang/async/pipe",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")
+
+supported_targets = "native+wasm"

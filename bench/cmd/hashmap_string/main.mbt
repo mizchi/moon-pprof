@@ -18,7 +18,7 @@ fn main {
   }
   let mut hits = 0
   for _ in 0..<iters {
-    let m : @hashmap.HashMap[String, Int] = @hashmap.HashMap([])
+    let m : @hashmap.HashMap[String, Int32] = @hashmap.HashMap([])
     for i in 0..<n {
       m[keys[i]] = i
     }

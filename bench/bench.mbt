@@ -4,7 +4,7 @@
 /// sampling profile lines up with the source.
 
 ///|
-pub fn fib(n : Int) -> Int {
+pub fn fib(n : Int32) -> Int32 {
   if n < 2 {
     n
   } else {
@@ -15,7 +15,7 @@ pub fn fib(n : Int) -> Int {
 ///|
 /// Iterative ackermann-ish workload — heavy on the call stack so the
 /// sampler has plenty of frames to attribute time to.
-pub fn ackermann(m : Int, n : Int) -> Int {
+pub fn ackermann(m : Int32, n : Int32) -> Int32 {
   if m == 0 {
     n + 1
   } else if n == 0 {
@@ -27,7 +27,7 @@ pub fn ackermann(m : Int, n : Int) -> Int {
 
 ///|
 /// Mandelbrot iteration count for a single point.
-pub fn mandel_point(cx : Double, cy : Double, max_iter : Int) -> Int {
+pub fn mandel_point(cx : Double, cy : Double, max_iter : Int32) -> Int32 {
   let mut x = 0.0
   let mut y = 0.0
   let mut i = 0
@@ -43,7 +43,7 @@ pub fn mandel_point(cx : Double, cy : Double, max_iter : Int) -> Int {
 
 ///|
 /// Sum mandelbrot iterations over a grid — single hot loop we can profile.
-pub fn mandel_sum(size : Int, max_iter : Int) -> Int {
+pub fn mandel_sum(size : Int32, max_iter : Int32) -> Int32 {
   let mut total = 0
   let mut iy = 0
   while iy < size {

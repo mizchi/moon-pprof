@@ -8,7 +8,7 @@ fn main {
   let iters = 50
   let mut total = 0
   for _ in 0..<iters {
-    let q : @pq.PriorityQueue[Int] = @pq.PriorityQueue([])
+    let q : @pq.PriorityQueue[Int32] = @pq.PriorityQueue([])
     for i in 0..<n {
       q.push((i * 1664525 + 1013904223) & 0x7fffffff)
     }

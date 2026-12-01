@@ -14,9 +14,11 @@ fn main {
   let n = 500
   let mut acc = 0
   for _ in 0..<n {
-    let r = try? @base64.decode(view)
-    if r is Ok(b) {
+    try {
+      let b = @base64.decode(view)
       acc = acc + b.length()
+    } catch {
+      _ => ()
     }
   }
   println("acc=\{acc} iters=\{n} encoded_len=\{encoded.length()}")

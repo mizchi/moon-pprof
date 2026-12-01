@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/x/time" @time,
+  "moonbitlang/x/time",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

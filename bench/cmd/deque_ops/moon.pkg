@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/core/deque" @deque,
+  "moonbitlang/core/deque",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/x/decimal" @decimal,
+  "moonbitlang/x/decimal",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

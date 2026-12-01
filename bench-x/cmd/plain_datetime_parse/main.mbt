@@ -1,5 +1,5 @@
 ///|
-/// PlainDateTime::from_string parsing throughput.
+/// PlainDateTime::from_str parsing throughput.
 
 ///|
 fn main {
@@ -8,8 +8,11 @@ fn main {
   let n = 200000
   let mut ok = 0
   for _ in 0..<n {
-    if (try? @time.PlainDateTime::from_string(sample)) is Ok(_) {
+    try {
+      @time.PlainDateTime::from_str(sample) |> ignore
       ok = ok + 1
+    } catch {
+      _ => ()
     }
   }
   println("ok=\{ok} iters=\{n}")

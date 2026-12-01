@@ -4,7 +4,9 @@
 
 ///|
 fn main {
-  let sample = @path.Path("/home/user/projects/../bench-x/./_build/native/release/build/cmd/path_normalize/main.exe")
+  let sample = @path.Path(
+    "/home/user/projects/../bench-x/./_build/native/release/build/cmd/path_normalize/main.exe",
+  )
   let n = 200000
   let mut acc = 0
   for _ in 0..<n {

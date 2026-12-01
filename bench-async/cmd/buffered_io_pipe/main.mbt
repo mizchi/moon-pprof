@@ -9,7 +9,7 @@ async fn main {
   let chunk_size = 256
   let iters = 30
   let payload : Bytes = Bytes::make(chunk_size, b'a')
-  let mut total : Int = 0
+  let mut total : Int32 = 0
   for _ in 0..<iters {
     @async.with_task_group(root => {
       let (r, w) = @pipe.pipe()

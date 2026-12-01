@@ -6,17 +6,19 @@
 // pprof. `outer` keeps a small rolling reference so the optimiser
 // can't dead-code-eliminate the allocations.
 
-fn hot_alloc(seed : Int) -> Array[Int] {
-  let xs : Array[Int] = []
+///|
+fn hot_alloc(seed : Int32) -> Array[Int32] {
+  let xs : Array[Int32] = []
   for i = 0; i < 16; i = i + 1 {
     xs.push(seed + i)
   }
   xs
 }
 
+///|
 fn main {
   let mut total = 0
-  let mut tick : Int = 0
+  let mut tick : Int32 = 0
   for ;; {
     let xs = hot_alloc(tick)
     total = total + xs[0]
