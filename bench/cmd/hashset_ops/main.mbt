@@ -7,7 +7,7 @@ fn main {
   let iters = 50
   let mut hits = 0
   for _ in 0..<iters {
-    let s : @hashset.HashSet[Int] = @hashset.HashSet([])
+    let s : @hashset.HashSet[Int32] = @hashset.HashSet([])
     for i in 0..<n {
       s.add(i * 1664525 + 1013904223)
     }

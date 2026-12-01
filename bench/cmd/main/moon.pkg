@@ -1,7 +1,5 @@
 import {
-  "mizchi/bench" @bench,
+  "mizchi/bench",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

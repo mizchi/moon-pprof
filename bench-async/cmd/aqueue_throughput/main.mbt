@@ -10,7 +10,9 @@ async fn main {
   let mut total = 0
   for _ in 0..<iters {
     @async.with_task_group(root => {
-      let q : @aqueue.Queue[Int] = @aqueue.Queue::Queue(kind=@aqueue.Unbounded)
+      let q : @aqueue.Queue[Int32] = @aqueue.Queue::Queue(
+        kind=@aqueue.Unbounded,
+      )
       root.spawn_bg(() => {
         for i in 0..<n {
           q.put(i)
@@ -19,7 +21,6 @@ async fn main {
       root.spawn_bg(() => {
         for _ in 0..<n {
           let _ = q.get()
-
         }
       })
     })

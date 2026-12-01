@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/x/crypto" @crypto,
+  "moonbitlang/x/crypto",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

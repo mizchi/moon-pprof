@@ -9,11 +9,11 @@
 
 ///|
 fn make_map(
-  start : Int,
-  end_ : Int,
-  step : Int,
-) -> @sorted_map.SortedMap[Int, Int] {
-  let mut m : @sorted_map.SortedMap[Int, Int] = @sorted_map.new()
+  start : Int32,
+  end_ : Int32,
+  step : Int32,
+) -> @sorted_map.SortedMap[Int32, Int32] {
+  let mut m : @sorted_map.SortedMap[Int32, Int32] = @sorted_map.new()
   let mut i = start
   while i < end_ {
     m = m.add(i, i)

@@ -8,7 +8,7 @@ fn main {
   let iters = 80
   let mut total = 0
   for _ in 0..<iters {
-    let d : @deque.Deque[Int] = @deque.new()
+    let d : @deque.Deque[Int32] = @deque.new()
     for i in 0..<n {
       if (i & 1) == 0 {
         d.push_back(i)

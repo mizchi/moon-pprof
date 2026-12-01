@@ -23,7 +23,7 @@ let parse_bench_item =
   #|}
 
 ///|
-fn repeat_bench_input(count : Int) -> String {
+fn repeat_bench_input(count : Int32) -> String {
   let buf = StringBuilder::new(size_hint=count * parse_bench_item.length())
   buf.write_char('[')
   for i in 0..<count {

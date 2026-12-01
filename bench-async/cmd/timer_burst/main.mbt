@@ -12,9 +12,7 @@ async fn main {
   for _ in 0..<iters {
     @async.with_task_group(root => {
       for _ in 0..<n {
-        root.spawn_bg(() => {
-          @async.sleep(0)
-        })
+        root.spawn_bg(() => @async.sleep(0))
       }
     })
     total = total + n

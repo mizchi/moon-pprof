@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/core/immut/sorted_map" @sorted_map,
+  "moonbitlang/core/immut/sorted_map",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

@@ -12,11 +12,11 @@ async fn main {
   let payload : Bytes = {
     let buf = FixedArray::make(chunk_size, b'\x00')
     for i in 0..<chunk_size {
-      buf[i] = if (i / 32) % 2 == 0 { b'a' } else { b'b' }
+      buf[i] = if i / 32 % 2 == 0 { b'a' } else { b'b' }
     }
     buf.unsafe_reinterpret_as_bytes()
   }
-  let mut total : Int = 0
+  let mut total : Int32 = 0
   for _ in 0..<iters {
     @async.with_task_group(root => {
       let (r, w) = @pipe.pipe()

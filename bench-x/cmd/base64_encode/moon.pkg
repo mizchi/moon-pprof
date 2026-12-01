@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/x/codec/base64" @base64,
+  "moonbitlang/x/codec/base64",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

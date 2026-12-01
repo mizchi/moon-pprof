@@ -2,8 +2,12 @@
 /// SortedSet union benchmark: two interleaved n-element sets unioned.
 
 ///|
-fn make_set(start : Int, end_ : Int, step : Int) -> @sset.SortedSet[Int] {
-  let mut s : @sset.SortedSet[Int] = @sset.new()
+fn make_set(
+  start : Int32,
+  end_ : Int32,
+  step : Int32,
+) -> @sset.SortedSet[Int32] {
+  let mut s : @sset.SortedSet[Int32] = @sset.new()
   let mut i = start
   while i < end_ {
     s = s.add(i)

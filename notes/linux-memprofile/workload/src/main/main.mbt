@@ -6,7 +6,8 @@
 // Without symbol resolution the resulting pprof would have everything
 // folded into one anonymous frame.
 
-fn alloc_strings(n : Int) -> Int {
+///|
+fn alloc_strings(n : Int32) -> Int32 {
   let buf = StringBuilder::new()
   for i = 0; i < n; i = i + 1 {
     buf.write_string("hello-")
@@ -16,10 +17,11 @@ fn alloc_strings(n : Int) -> Int {
   buf.to_string().length()
 }
 
-fn alloc_arrays(n : Int) -> Int {
-  let outer : Array[Array[Int]] = []
+///|
+fn alloc_arrays(n : Int32) -> Int32 {
+  let outer : Array[Array[Int32]] = []
   for i = 0; i < n; i = i + 1 {
-    let inner : Array[Int] = []
+    let inner : Array[Int32] = []
     for j = 0; j < 4; j = j + 1 {
       inner.push(i + j)
     }
@@ -28,6 +30,7 @@ fn alloc_arrays(n : Int) -> Int {
   outer.length()
 }
 
+///|
 fn main {
   let s = alloc_strings(2000)
   let a = alloc_arrays(2000)

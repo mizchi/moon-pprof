@@ -20,8 +20,8 @@ let parse_bench_item =
   #|}
 
 ///|
-fn repeat_bench_input(count : Int) -> String {
-  let buf = StringBuilder::new(size_hint=count * parse_bench_item.length())
+fn repeat_bench_input(count : Int32) -> String {
+  let buf = StringBuilder(capacity=count * parse_bench_item.length())
   buf.write_char('[')
   for i in 0..<count {
     if i > 0 {
@@ -39,9 +39,11 @@ fn main {
   let iters = 50
   let mut ok = 0
   for _ in 0..<iters {
-    let res = try? @json5.parse(input)
-    if res is Ok(_) {
+    try {
+      @json5.parse(input) |> ignore
       ok = ok + 1
+    } catch {
+      _ => ()
     }
   }
   println("parsed=\{ok} input_len=\{input.length()}")

@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/core/hashset" @hashset,
+  "moonbitlang/core/hashset",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")

@@ -3,9 +3,9 @@
 /// limb count, so this stresses big-num multiplication + allocation.
 
 ///|
-fn factorial(n : Int) -> @bigint.BigInt {
+fn factorial(n : Int32) -> @bigint.BigInt {
   let mut acc = @bigint.BigInt::from_int(1)
-  for i in 2..=n {
+  for i in 2..<=n {
     acc = acc * @bigint.BigInt::from_int(i)
   }
   acc

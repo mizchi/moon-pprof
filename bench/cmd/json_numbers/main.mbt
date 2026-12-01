@@ -4,8 +4,8 @@
 /// hot spots of the mixed-object bench should drop out.
 
 ///|
-fn build_input(count : Int) -> String {
-  let buf = StringBuilder::new(size_hint=count * 8)
+fn build_input(count : Int32) -> String {
+  let buf = StringBuilder(capacity=count * 8)
   buf.write_char('[')
   for i in 0..<count {
     if i > 0 {
@@ -24,10 +24,11 @@ fn main {
   let iters = 30
   let mut total = 0
   for _ in 0..<iters {
-    let parsed = try? @json.parse(input)
-    match parsed {
-      Ok(_) => total = total + 1
-      Err(_) => ()
+    try {
+      @json.parse(input) |> ignore
+      total = total + 1
+    } catch {
+      _ => ()
     }
   }
   println("ok=\{total} input_len=\{input.length()}")

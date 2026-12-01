@@ -8,7 +8,7 @@
 fn main {
   let n = 10000
   // Pre-fill phase (counted separately so we can ignore it).
-  let m : @hashmap.HashMap[Int, Int] = @hashmap.HashMap([], capacity=n * 2)
+  let m : @hashmap.HashMap[Int32, Int32] = @hashmap.HashMap([], capacity=n * 2)
   for i in 0..<n {
     m[i * 1664525 + 1013904223] = i
   }

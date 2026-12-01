@@ -1,7 +1,5 @@
 import {
-  "moonbitlang/core/bigint" @bigint,
+  "moonbitlang/core/bigint",
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")
